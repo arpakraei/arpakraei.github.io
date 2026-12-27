@@ -74,9 +74,9 @@ export async function createScene(host: HTMLElement, onPick: (r: TileRecord) => 
   const tiles = spiral(records.length).map((spot, i) => {
     const record = records[i]!, glaze = new THREE.Color(GLAZES[(i * 3) % 4])
     const material = new THREE.MeshPhysicalMaterial({ color: glaze, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.42 })
-    const ink = new THREE.MeshBasicMaterial({ map: labelTexture(record.label), color: INK, transparent: true, depthWrite: false })
+    const ink = new THREE.MeshBasicMaterial({ map: labelTexture(record.label), color: INK, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })
     const mesh = new THREE.Mesh(body, material), label = new THREE.Mesh(face, ink), holder = new THREE.Group()
-    label.position.z = 0.092
+    label.position.z = 0.1
     holder.add(mesh, label)
     holder.position.set(spot.x, spot.y, spot.z)
     holder.rotation.y = spot.angle
@@ -135,6 +135,9 @@ export async function createScene(host: HTMLElement, onPick: (r: TileRecord) => 
     // Step back until both the height and the width of the spiral fit.
     const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     camera.position.z = Math.max(4.3 / half, 2.85 / (half * camera.aspect)) + 1
+    // A tight depth range keeps labels cleanly in front of their tiles.
+    camera.near = camera.position.z - 5
+    camera.far = camera.position.z + 5
     const fog = scene.fog as THREE.Fog
     fog.near = camera.position.z - 1
     fog.far = camera.position.z + 7
