@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who am I? Reza Pakraei</title>
+<meta name="claude:search" content="Personal website and developer portfolio for Reza Pakraei, built around the question Who am I? A turquoise first screen shows a stack of six layers, from IT and networks up to AI tools; pressing a layer explains it. Below are his background, four illustrated projects, how he works, what he is learning and contact links.">
+<meta name="description" content="Reza Pakraei, full-stack developer in Aarhus with 15+ years in databases and IT.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Colours from Persian tilework: turquoise leads, cobalt supports, pomegranate marks what is active */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a2430);--ink:light-dark(#0b2138,#eaf6f5);--soft:light-dark(#40566a,#a9c4c8);
+--tile:light-dark(#52c7c0,#0d4a52);--cobalt:light-dark(#1b3f9c,#16337f);--red:light-dark(#b81f45,#ff7f98);--line:light-dark(#c4d6da,#28505b);--pale:light-dark(#dff3f1,#103541)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk",Avenir,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:28px}h3{font-size:23px;line-height:1.2}
+p{max-width:62ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--tile);padding-block:0 clamp(32px,5vw,64px)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+nav div{display:flex;gap:22px}nav>a{font-weight:700}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(44px,7.4vw,84px);margin-bottom:22px}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.4;font-weight:500}
+.say{margin-top:28px;padding-top:20px;border-top:2px solid var(--ink);min-height:136px}
+.say h3{margin-bottom:6px}
+#stack{display:block;width:100%;height:auto;overflow:visible}
+#stack text{font-size:22px;font-weight:600;fill:var(--ink)}
+#stack .lay{cursor:pointer;outline:none}
+#stack .slab{transition:transform .3s ease}
+#stack .t{fill:light-dark(#f4fbfa,#8fd6d2)}#stack .l{fill:var(--cobalt)}#stack .r{fill:light-dark(#122c70,#0d2259)}
+#stack path.lead{fill:none;stroke:var(--ink);stroke-width:2}
+#stack .on .slab{transform:translate(-20px,10px)}
+#stack .on .l{fill:light-dark(#d02a53,#d63a60)}#stack .on .r{fill:light-dark(#9c1838,#a12443)}
+#stack .on text,#stack .lay:hover text{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+#stack .lay:focus-visible text{outline:3px solid var(--ink);outline-offset:4px}
+@media(max-width:680px){.top{grid-template-columns:minmax(0,1fr)}.say{min-height:150px}}
+</style>
+<header class="band hero"><div class="in">
+<nav aria-label="Main"><a href="#top">Reza Pakraei</a><div><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+<div class="top" id="top">
+<div>
+<h1>Who am I?</h1>
+<p class="lead">I’m Reza, a full-stack developer who spent 15+ years keeping databases and hospital systems running. Now I build AI tools and web apps with that same care for reliability.</p>
+<div class="say" aria-live="polite"><h3 id="sayT">Databases</h3><p id="sayP">I administered SQL Server and Oracle in large university environments, where the data had to be right.</p></div>
+</div>
+<svg id="stack" viewBox="0 0 560 490" role="group" aria-label="Six layers of experience. Press a layer to read about it."></svg>
+</div></div></header>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.steps li{border-top:6px solid var(--cobalt);padding-top:18px}.steps li:last-child{border-color:var(--red)}
+.steps h3{margin-bottom:8px}.steps p{color:var(--soft)}
+@media(max-width:680px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+<h2>Where do I come from?</h2>
+<ol class="steps">
+<li><h3>2005, university computer services</h3><p>I started by supporting the people, machines and networks a university runs on.</p></li>
+<li><h3>Then databases, hospitals and teaching</h3><p>I went on to manage SQL Server and Oracle databases, support hospital information systems, and teach at university.</p></li>
+<li><h3>Now, full-stack development</h3><p>I graduated from HackYourFuture Denmark, a 38-week web development program, and I build with React, Node.js and AI.</p></li>
+</ol></div></section>
+
+<style>
+.work{background:var(--pale)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(24px,4vw,48px)}
+.grid svg{display:block;width:100%;height:auto;margin-bottom:18px}
+.grid p{margin:6px 0 4px}.tech{color:var(--soft);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:0 22px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.note{color:var(--soft);font-size:14px;margin-top:28px}
+.p1{fill:#1b3f9c}.p2{fill:#52c7c0}.p3{fill:#d02a53}.p4{fill:#fff}.p5{fill:#0b2138}.p6{fill:#a9dedb}
+.grid text{font:600 17px "Familjen Grotesk",sans-serif}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band work" id="work"><div class="in">
+<h2>What do I build?</h2>
+<div class="grid">
+
+<article>
+<svg viewBox="0 0 480 270" role="img" aria-label="Drawing of a code change with review comments"><rect class="p1" width="480" height="270"/><rect class="p4" x="50" y="40" width="270" height="230"/><g class="p6"><rect x="74" y="66" width="150" height="12"/><rect x="74" y="92" width="206" height="12"/><rect x="74" y="196" width="180" height="12"/><rect x="74" y="222" width="120" height="12"/></g><rect x="50" y="116" width="270" height="30" fill="#f6ccd6"/><rect class="p3" x="74" y="125" width="170" height="12"/><rect class="p2" x="50" y="150" width="270" height="30"/><rect class="p5" x="74" y="159" width="196" height="12"/><path class="p3" d="M290 96h150v82H336l-26 24v-24h-20z"/><path d="M340 136l18 18 34-36" fill="none" stroke="#fff" stroke-width="10"/></svg>
+<h3>PR Review Agent</h3><p>Reviews a GitHub pull request against its assignment and returns a score, issues and suggestions.</p><p class="tech">Python, Flask, OpenAI API, GitHub API, pytest</p>
+<div class="links"><a href="https://github.com/arpakraei/pr-review-agent">View code</a></div></article>
+
+<article>
+<svg viewBox="0 0 480 270" role="img" aria-label="Drawing of a map with a grocery bag at a pin"><rect class="p2" width="480" height="270"/><path d="M-10 190L200 120 330 280M200 120L170-10M200 120L490 60M330-10l60 290" fill="none" stroke="#fff" stroke-width="16"/><ellipse cx="240" cy="236" rx="46" ry="10" fill="#0b2138" opacity=".25"/><path class="p3" d="M240 236c-54-62-84-94-84-132a84 84 0 01168 0c0 38-30 70-84 132z"/><circle class="p4" cx="240" cy="104" r="58"/><path class="p1" d="M212 92h56l6 50h-68z"/><path d="M226 98V84a14 14 0 0128 0v14" fill="none" stroke="#0b2138" stroke-width="6"/></svg>
+<h3>ResQFood</h3><p>Finds discounted surplus food in nearby stores. A team project, where I built the store pages and data layer and handled deployment.</p><p class="tech">Next.js, Vercel</p>
+<div class="links"><a href="https://res-q-food-nine.vercel.app/">Open live demo</a><a href="https://github.com/hackYourFuture-CPH-ResQFood/ResQFood">View code</a></div></article>
+
+<article>
+<svg viewBox="0 0 480 270" role="img" aria-label="Drawing of one lesson being sent to three student screens"><rect class="p6" width="480" height="270"/><path d="M200 135H330M260 135V56h70M260 135v79h70" fill="none" stroke="#0b2138" stroke-width="5"/><rect class="p1" x="50" y="46" width="160" height="178"/><rect class="p4" x="70" y="66" width="120" height="62"/><path class="p3" d="M70 128l40-40 26 24 18-14 36 30z"/><g class="p2"><rect x="70" y="146" width="120" height="11"/><rect x="70" y="168" width="96" height="11"/><rect x="70" y="190" width="110" height="11"/></g><g class="p5"><rect x="326" y="22" width="104" height="66" rx="5"/><rect x="326" y="102" width="104" height="66" rx="5"/><rect x="326" y="182" width="104" height="66" rx="5"/></g><g class="p4"><rect x="334" y="30" width="88" height="50"/><rect x="334" y="110" width="88" height="50"/><rect x="334" y="190" width="88" height="50"/></g><g class="p3"><rect x="344" y="42" width="50" height="8"/><rect x="344" y="122" width="50" height="8"/><rect x="344" y="202" width="50" height="8"/></g><g class="p2"><rect x="344" y="60" width="66" height="8"/><rect x="344" y="140" width="66" height="8"/><rect x="344" y="220" width="66" height="8"/></g></svg>
+<h3>NiNO</h3><p>A classroom prototype. A teacher generates a reading lesson with AI, edits it and publishes it to students.</p><p class="tech">React, Node.js, Express, OpenAI API</p>
+<div class="links"><a href="https://github.com/arpakraei/Nino">View code</a></div></article>
+
+<article>
+<svg viewBox="0 0 480 270" role="img" aria-label="Drawing of a sound wave with a Danish word and its Persian translation"><rect class="p3" width="480" height="270"/><g id="wave" class="p4"></g><path class="p5" d="M40 158h190v70H40z"/><path class="p4" d="M250 158h190v70H250z"/><text x="62" y="201" fill="#fff" style="font-size:24px">velkommen</text><text x="345" y="202" fill="#0b2138" text-anchor="middle" style="font-size:26px" lang="fa">خوش آمدید</text></svg>
+<h3>Danish Podcast Learner</h3><p>Turns Danish podcasts into timed transcripts with Persian translation and a dictionary.</p><p class="tech">Node.js, Express, Whisper, GPT</p>
+<div class="links"><a href="https://github.com/arpakraei/danish-podcast-learner">View code</a></div></article>
+</div>
+<p class="note">Pictures are illustrations, not screenshots.</p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,80px)}
+.two p+p{margin-top:14px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:56px;padding:14px 0;font-weight:600;font-size:19px}
+details div{padding-bottom:20px}details p+p{margin-top:12px}
+.more{margin-top:56px}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+<div class="two">
+<div><h2>How do I work?</h2><p>I care about details, take responsibility for what I ship, and like working in a team.</p><p>I use Claude Code in my development work.</p></div>
+<div><h2>Where am I going?</h2><p>I’m learning AI agents and retrieval (RAG) with LangChain, TypeScript, and automated testing.</p><p><strong>I’m looking for a developer role in Denmark.</strong></p></div>
+</div>
+<div class="more">
+<details><summary>More projects</summary><div>
+<p><a href="https://github.com/arpakraei/mid-frontend-project">Events Startup Platform</a>: a React and Node.js ticketing app with login, cart, orders and search. <a href="https://event-startup-project.vercel.app/">Open live demo</a></p>
+<p><a href="https://github.com/arpakraei/MemoryGame">ReMi Dansk Memory Game</a>: a Danish vocabulary game with a Node.js API and SQLite. <a href="https://memory-game-1-sxsc.onrender.com/">Open live demo</a></p></div></details>
+<details><summary>Full tech stack</summary><div>
+<p><strong>Web:</strong> React, Next.js, Node.js, Express, JavaScript</p>
+<p><strong>AI and Python:</strong> Python, Flask, OpenAI API, Whisper</p>
+<p><strong>Data:</strong> SQL, SQL Server, Oracle, SQLite</p>
+<p><strong>Tools:</strong> Git, Vercel</p></div></details>
+</div></div></section>
+
+<style>
+footer{background:light-dark(#1b3f9c,#16337f);color:#fff}
+footer h2{margin-bottom:14px}
+footer ul{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 36px}
+footer li a{display:inline-flex;align-items:center;min-height:44px;font-size:20px;font-weight:600;overflow-wrap:anywhere}
+footer :focus-visible{outline-color:#fff}
+</style>
+<footer class="band" id="contact"><div class="in">
+<h2>Now, who are you?</h2>
+<p>Tell me what you’re building. I’m in Aarhus, Denmark.</p>
+<ul><li><a href="mailto:arpakraei@gmail.com">arpakraei@gmail.com</a></li><li><a href="https://www.linkedin.com/in/ahmad-reza-pakraei/">LinkedIn</a></li><li><a href="https://github.com/arpakraei">GitHub</a></li></ul>
+</div></footer>
+
+<script>
+{
+// The layers, top to bottom. Edit the text here.
+const layers=[
+ ['AI tools','I build tools on language models: a pull request reviewer, a lesson generator and a podcast transcriber.'],
+ ['Full-stack web','I build complete web apps with React, Next.js, Node.js, Express and SQL.'],
+ ['Teaching','I taught at university, so I’m used to explaining technical things clearly.'],
+ ['Hospital systems','I supported hospital information systems and the people who rely on them.'],
+ ['Databases','I administered SQL Server and Oracle in large university environments, where the data had to be right.'],
+ ['IT and networks','I started here, with IT support and network infrastructure.']];
+const svg=document.getElementById('stack'),T=document.getElementById('sayT'),P=document.getElementById('sayP');
+const slab=(n,i)=>{const y=74+i*62;return `<g class="lay" data-i="${i}" tabindex="0" role="button" aria-label="${n}"><g class="slab"><path class="t" d="M190 ${y-60}L360 ${y}L190 ${y+60}L20 ${y}z"/><path class="l" d="M20 ${y}L190 ${y+60}v28L20 ${y+28}z"/><path class="r" d="M360 ${y}L190 ${y+60}v28L360 ${y+28}z"/></g><path class="lead" d="M364 ${y+14}h20"/><rect x="364" y="${y-10}" width="196" height="48" fill="transparent"/><text x="392" y="${y+21}">${n}</text></g>`};
+svg.innerHTML=layers.map((l,i)=>slab(l[0],i)).reverse().join('');
+const pick=i=>{T.textContent=layers[i][0];P.textContent=layers[i][1];svg.querySelectorAll('.lay').forEach(g=>{const on=+g.dataset.i===i;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)})};
+svg.addEventListener('click',e=>{const g=e.target.closest('.lay');if(g)pick(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.lay');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
+pick(4);
+document.getElementById('wave').innerHTML=Array.from({length:34},(_,i)=>{const h=16+Math.abs(Math.sin(i*.9)*Math.cos(i*.31))*84;return `<rect x="${40+i*11.9}" y="${86-h/2}" width="6" height="${h}"/>`}).join('');
+}
+</script>
+</body>
+</html>
