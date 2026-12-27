@@ -134,7 +134,7 @@ export async function createScene(host: HTMLElement, onPick: (r: TileRecord) => 
     camera.aspect = w / h
     // Step back until both the height and the width of the spiral fit.
     const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-    camera.position.z = Math.max(3.95 / half, 2.85 / (half * camera.aspect)) + 1
+    camera.position.z = Math.max(4.3 / half, 2.85 / (half * camera.aspect)) + 1
     const fog = scene.fog as THREE.Fog
     fog.near = camera.position.z - 1
     fog.far = camera.position.z + 7
