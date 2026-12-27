@@ -61,7 +61,7 @@ export async function createScene(host: HTMLElement, onPick: (r: TileRecord) => 
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04)
   scene.environment = environment.texture
   scene.environmentIntensity = 0.55
-  const sun = new THREE.DirectionalLight('#fff', 2.2)
+  const sun = new THREE.DirectionalLight('#fff', 1.9)
   sun.position.set(-4, 6, 9)
   scene.add(sun)
   scene.fog = new THREE.Fog('#14296b', 14, 24)
@@ -73,7 +73,7 @@ export async function createScene(host: HTMLElement, onPick: (r: TileRecord) => 
   const body = extrude(0.53, 0.1, 0.035), face = new THREE.PlaneGeometry(0.94, 0.94)
   const tiles = spiral(records.length).map((spot, i) => {
     const record = records[i]!, glaze = new THREE.Color(GLAZES[(i * 3) % 4])
-    const material = new THREE.MeshPhysicalMaterial({ color: glaze, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12 })
+    const material = new THREE.MeshPhysicalMaterial({ color: glaze, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.42 })
     const ink = new THREE.MeshBasicMaterial({ map: labelTexture(record.label), color: INK, transparent: true, depthWrite: false })
     const mesh = new THREE.Mesh(body, material), label = new THREE.Mesh(face, ink), holder = new THREE.Group()
     label.position.z = 0.092

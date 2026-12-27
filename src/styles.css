@@ -10,7 +10,7 @@
 :root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
 * { box-sizing: border-box; min-width: 0 }
 html { scroll-behavior: smooth }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--text); overflow-x: clip }
+body { margin: 0; background: var(--cobalt); color: var(--ink); font: 17px/1.55 var(--text); overflow-x: clip }
 .in { max-width: 1200px; margin: auto; padding-inline: max(4vw, 16px) }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0 } ul, ol { list-style: none }
 h1, h2 { font-family: var(--title); font-weight: 400; line-height: 1 }
@@ -21,16 +21,17 @@ button, textarea { font: inherit; color: inherit }
 .quiet { color: var(--quiet); font-size: 15px }
 .links { display: flex; flex-wrap: wrap; gap: 0 22px } .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600 }
 
-.stage { color-scheme: dark; --line: #3b5099; --field: #0d1c4e; --quiet: #b3c2ec; --ink: #fff; background: var(--cobalt); color: var(--white) }
-.stage :focus-visible, footer :focus-visible { outline-color: var(--turquoise) }
+.stage { overflow-x: clip; min-height: 100vh; color-scheme: dark; --line: #3b5099; --field: #0d1c4e; --quiet: #b3c2ec; --ink: #fff; background: var(--cobalt); color: var(--white) }
+.stage :focus-visible { outline-color: var(--turquoise) }
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; padding-block: 12px }
 nav span { display: flex; gap: 22px } nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none } nav a:hover { text-decoration: underline }
-/* The spiral stays in view beside the text and turns with the scroll. */
+/* Everything shares one axis: the middle of the spiral. The spiral stays in view beside the text and turns with the scroll. */
 .scene { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(20px, 3vw, 48px) }
-.intro { grid-area: 1 / 1; padding-block: clamp(20px, 8vh, 84px) 12px } .ask { grid-area: 2 / 1 }
+.intro { grid-area: 1 / 1; padding-block: clamp(20px, 8vh, 84px) 12px } .rest { grid-area: 2 / 1 }
 .spiral { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 0; height: min(100vh, 820px); margin-top: -40px; display: grid; align-items: center }
 .spiral canvas { display: block; position: absolute; inset: 0; touch-action: pan-y; animation: arrive .5s both } @keyframes arrive { from { opacity: 0 } }
 .intro p { margin-top: 18px; max-width: 46ch } .lead { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.42 }
+.stage .story :focus-visible { outline-color: #0d1c4e }
 .wall { display: block; width: 100%; height: auto }
 .tile { cursor: pointer } .glaze, .edge { transition: fill .35s, stroke .35s; transition-delay: inherit }
 .tone0 .glaze { fill: #52c7c0 } .tone1 .glaze { fill: #37aeb0 } .tone2 .glaze { fill: #7bd6cd } .tone3 .glaze { fill: #2b95a3 }
@@ -41,7 +42,7 @@ nav span { display: flex; gap: 22px } nav a { display: inline-flex; align-items:
 .tile.on:hover .glaze { fill: #a91b3e }
 .frame { fill: none; stroke: var(--white); stroke-width: 4 }
 
-.ask { padding-bottom: clamp(56px, 7vw, 96px) }
+.ask { padding-bottom: clamp(72px, 14vh, 140px) }
 .questions { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 24px 36px }
 .questions button { min-height: 48px; padding: 8px 18px; border: 2px solid var(--line); background: none; font-weight: 600; cursor: pointer }
 .questions button:hover { border-color: currentColor } .questions button[aria-pressed=true] { background: var(--red); border-color: var(--red); color: #fff } .questions button:disabled { opacity: .5; cursor: default }
@@ -60,10 +61,9 @@ form button { min-height: 44px; padding: 6px 18px; border: 0; background: light-
 .skills { display: grid; gap: 22px } .skills div { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 20px; border-top: 1px solid var(--line); padding-top: 14px } .skills dt { grid-column: 1/-1; color: var(--quiet) } .skills dd { font: 400 30px/1.2 var(--title) }
 .scroll { overflow-x: auto } table { border-collapse: collapse; width: 100% } th, td { text-align: left; vertical-align: top; padding: 10px 18px 10px 0; border-bottom: 1px solid var(--line); min-width: 90px; max-width: 420px }
 
-.story { background: var(--turquoise); color: #0d1c4e; padding-block: clamp(48px, 6vw, 84px) } .story :focus-visible { outline-color: #0d1c4e }
-.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 48px); margin-top: 28px; font-size: 18px }
-footer { background: var(--deep); color: var(--white); padding-block: clamp(48px, 6vw, 84px) } footer p { margin-top: 12px } footer .links { font-size: 20px; gap: 0 32px } footer .made { margin-top: 36px; font-size: 15px; color: #b9c6ea }
+.story { background: var(--turquoise); color: #0d1c4e; padding: clamp(24px, 4vw, 48px); font-size: 18px } .story p { margin-top: 18px; max-width: 60ch }
+footer { min-height: 78vh; padding-block: clamp(72px, 14vh, 140px) 48px } footer p { margin-top: 12px } footer .links { font-size: 20px; gap: 0 32px } footer .made { margin-top: 36px; font-size: 15px; color: #b9c6ea }
 
-@media (max-width: 860px) { .columns { grid-template-columns: minmax(0, 1fr) } .scene { display: block } .intro { padding-top: 12px } .spiral { position: relative; height: min(112vw, 560px); margin: 0 } }
+@media (max-width: 860px) { .scene { display: block } .intro { padding-top: 12px } .spiral { position: relative; height: min(112vw, 560px); margin: 0 } }
 @media (max-width: 520px) { .projects { grid-template-columns: minmax(0, 1fr) } .questions button { flex: 1 1 auto } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important; animation: none !important } }
