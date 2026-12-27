@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Answer, ProjectList } from './components/Answer'
-import { TileWall } from './components/TileWall'
+import { TileSpiral } from './components/TileSpiral'
 import { projects, questions, type TileRecord } from './data/seed'
 import { useDatabase } from './useDatabase'
 import { litNames, queryForTile } from './view'
@@ -18,23 +18,17 @@ export default function App() {
 
   return (
     <>
-      <header className="hero">
+      <div className="stage">
         <div className="in">
           <nav aria-label="Main"><strong>Reza Pakraei</strong><span><a href="#story">My story</a><a href="#contact">Contact</a></span></nav>
-          <div className="intro">
-            <div>
+          <div className="scene">
+            <header className="intro">
               <h1>Who am I?</h1>
               <p className="lead">I’m Reza, a full-stack developer who spent 15+ years keeping databases and hospital systems running. Now I build AI tools and web apps with that same care for reliability.</p>
-              <p>So I put myself in a database. Ask it something, and the matching tiles light up.</p>
-            </div>
-            <TileWall lit={lit} onPick={pick} />
-          </div>
-        </div>
-      </header>
-
-      <main>
-        <section className="ask" aria-label="Ask my database">
-          <div className="in">
+              <p>So I put myself in a database. Ask it something, and the matching tiles turn to you.</p>
+            </header>
+            <TileSpiral lit={lit} onPick={pick} />
+            <main className="ask" aria-label="Ask my database">
             <div className="questions">
               {questions.map(q => <button key={q.ask} type="button" aria-pressed={q === current} disabled={failed} onClick={() => go(q.sql)}>{q.ask}</button>)}
             </div>
@@ -62,8 +56,10 @@ export default function App() {
                 </div>
               </>
             )}
+            </main>
           </div>
-        </section>
+        </div>
+      </div>
 
         <section className="story" id="story">
           <div className="in">
@@ -75,7 +71,6 @@ export default function App() {
             </div>
           </div>
         </section>
-      </main>
 
       <footer id="contact">
         <div className="in">

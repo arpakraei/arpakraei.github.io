@@ -21,11 +21,15 @@ button, textarea { font: inherit; color: inherit }
 .quiet { color: var(--quiet); font-size: 15px }
 .links { display: flex; flex-wrap: wrap; gap: 0 22px } .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600 }
 
-.hero { background: var(--cobalt); color: var(--white); padding-bottom: 36px }
-.hero :focus-visible, footer :focus-visible { outline-color: var(--turquoise) }
+.stage { color-scheme: dark; --line: #3b5099; --field: #0d1c4e; --quiet: #b3c2ec; --ink: #fff; background: var(--cobalt); color: var(--white) }
+.stage :focus-visible, footer :focus-visible { outline-color: var(--turquoise) }
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; padding-block: 12px }
 nav span { display: flex; gap: 22px } nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none } nav a:hover { text-decoration: underline }
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 60px); align-items: center }
+/* The spiral stays in view beside the text and turns with the scroll. */
+.scene { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(20px, 3vw, 48px) }
+.intro { grid-area: 1 / 1; padding-block: clamp(20px, 8vh, 84px) 12px } .ask { grid-area: 2 / 1 }
+.spiral { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 0; height: min(100vh, 820px); margin-top: -40px; display: grid; align-items: center }
+.spiral canvas { display: block; position: absolute; inset: 0; touch-action: pan-y; animation: arrive .5s both } @keyframes arrive { from { opacity: 0 } }
 .intro p { margin-top: 18px; max-width: 46ch } .lead { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.42 }
 .wall { display: block; width: 100%; height: auto }
 .tile { cursor: pointer } .glaze, .edge { transition: fill .35s, stroke .35s; transition-delay: inherit }
@@ -41,18 +45,18 @@ nav span { display: flex; gap: 22px } nav a { display: inline-flex; align-items:
 .questions { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 24px 36px }
 .questions button { min-height: 48px; padding: 8px 18px; border: 2px solid var(--line); background: none; font-weight: 600; cursor: pointer }
 .questions button:hover { border-color: currentColor } .questions button[aria-pressed=true] { background: var(--red); border-color: var(--red); color: #fff } .questions button:disabled { opacity: .5; cursor: default }
-.reply { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(24px, 4vw, 60px); align-items: start; margin-bottom: 40px }
+.reply { display: grid; gap: 22px; margin-bottom: 40px }
 form label { display: block; margin-bottom: 8px; color: var(--quiet); font-size: 15px }
 textarea { display: block; width: 100%; padding: 14px 16px; border: 0; background: var(--field); font: 16px/1.5 ui-monospace, Consolas, monospace; resize: vertical; field-sizing: content }
 form div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px }
 form button { min-height: 44px; padding: 6px 18px; border: 0; background: light-dark(#14296b, #52c7c0); color: light-dark(#fff, #0d1c4e); font-weight: 600; cursor: pointer }
 .message { padding: 18px 20px; background: var(--field); margin-bottom: 32px; overflow-wrap: anywhere }
 
-.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(20px, 3vw, 36px) } .projects.one { max-width: 560px; grid-template-columns: minmax(0, 1fr) }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(20px, 3vw, 36px) } .projects.one { max-width: 560px; grid-template-columns: minmax(0, 1fr) }
 .projects img { display: block; width: 100%; height: auto; margin-bottom: 16px; outline: 1px solid var(--line) }
 .projects p { margin-top: 6px }
 .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px 28px } .chapters li { border-top: 4px solid var(--turquoise); padding-top: 14px } .chapters li:last-child { border-color: var(--red) } .chapters p { margin-top: 6px }
-.strengths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 60px } .strengths h3 { font: 400 32px/1.1 var(--title) } .strengths p { margin-top: 6px; max-width: 44ch; font-size: 18px }
+.strengths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 40px } .strengths h3 { font: 400 32px/1.1 var(--title) } .strengths p { margin-top: 6px; max-width: 44ch; font-size: 18px }
 .skills { display: grid; gap: 22px } .skills div { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 20px; border-top: 1px solid var(--line); padding-top: 14px } .skills dt { grid-column: 1/-1; color: var(--quiet) } .skills dd { font: 400 30px/1.2 var(--title) }
 .scroll { overflow-x: auto } table { border-collapse: collapse; width: 100% } th, td { text-align: left; vertical-align: top; padding: 10px 18px 10px 0; border-bottom: 1px solid var(--line); min-width: 90px; max-width: 420px }
 
@@ -60,7 +64,6 @@ form button { min-height: 44px; padding: 6px 18px; border: 0; background: light-
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 48px); margin-top: 28px; font-size: 18px }
 footer { background: var(--deep); color: var(--white); padding-block: clamp(48px, 6vw, 84px) } footer p { margin-top: 12px } footer .links { font-size: 20px; gap: 0 32px } footer .made { margin-top: 36px; font-size: 15px; color: #b9c6ea }
 
-@media (max-width: 860px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)) } .columns { grid-template-columns: minmax(0, 1fr) } }
-@media (max-width: 700px) { .intro, .reply { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 860px) { .columns { grid-template-columns: minmax(0, 1fr) } .scene { display: block } .intro { padding-top: 12px } .spiral { position: relative; height: min(112vw, 560px); margin: 0 } }
 @media (max-width: 520px) { .projects { grid-template-columns: minmax(0, 1fr) } .questions button { flex: 1 1 auto } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important; animation: none !important } }
